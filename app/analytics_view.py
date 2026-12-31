@@ -127,7 +127,7 @@ def render_activity(data, start, end):
                     parts = value.split(' / ')
                     versions.append({t('Model'): parts[0], t('Source run'): parts[1] if len(parts)>1 else '—',
                                      t('Predictions'): count})
-                st.dataframe(versions, hide_index=True, width='stretch')
+                st.dataframe(versions, hide_index=True, use_container_width=True)
     return evaluation
 
 
@@ -153,7 +153,7 @@ def render_evaluation(metrics, report, source_run):
             display = pd.DataFrame({t('Class'): report.class_label, t('Test images'): report.support.astype(int)})
             for key, label in columns.items():
                 display[label] = report[key].map(lambda value: f'{value:.1%}')
-            st.dataframe(display, hide_index=True, width='stretch')
+            st.dataframe(display, hide_index=True, use_container_width=True)
     st.warning(t('SCC limitation: SCC detection was weaker in project evaluations. Any predicted class or model score must not be used to exclude SCC or replace clinical assessment.'))
     st.caption(t('Experimental model. Scores are not a diagnosis or a calibrated cancer risk.'))
 
