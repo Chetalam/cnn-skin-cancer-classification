@@ -49,7 +49,7 @@ left, right = st.columns(2)
 with left:
     thumbnail = db.get_thumbnail(user['id'], selected)
     if thumbnail:
-        st.image(thumbnail, caption=t('Stored preview'), width=320)
+        st.image(thumbnail, caption=t('Stored preview'), use_column_width=True)
 with right:
     st.write(t('Status:'), t('Awaiting prediction' if row['status'] == 'awaiting_model' else 'Predicted'))
     st.write(t('Original dimensions:'), f"{row['width']} × {row['height']}")
